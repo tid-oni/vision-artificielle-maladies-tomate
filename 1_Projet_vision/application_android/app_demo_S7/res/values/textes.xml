@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nom_court">Feuille de tomate</string>
+    <string name="analyser">Analyser une feuille de tomate</string>
+    <string name="sous_titre">Aide à l\'observation, sur le téléphone, sans Internet.</string>
+    <string name="consigne_titre">Pour une image utile</string>
+    <string name="consignes">• Une seule feuille de tomate, bien au centre, qui remplit l\'image.\n• Une photo nette, à la lumière du jour, sans contre-jour.\n• Si possible, un fond simple derrière la feuille.</string>
+    <string name="photographier">Photographier une feuille</string>
+    <string name="importer">Choisir une image</string>
+    <string name="autre">Analyser une autre feuille</string>
+    <string name="analyse_en_cours">Analyse sur le téléphone…</string>
+    <string name="scores">Scores du modèle</string>
+    <string name="fiche">Fiche descriptive</string>
+    <string name="vu_par_modele">Image reçue par le modèle : 224 × 224 pixels</string>
+    <string name="incertain_titre">Résultat incertain</string>
+    <string name="incertain_texte">L\'application préfère ne pas conclure : aucun score n\'atteint le seuil exigé. Reprenez la photo en suivant les conseils, ou demandez l\'avis d\'un spécialiste.</string>
+    <string name="classe_proche">Classe la plus proche</string>
+    <string name="limites_titre">À lire avant d\'utiliser le résultat</string>
+    <string name="limites">• Ce résultat n\'est pas un diagnostic. Seul un spécialiste ou un laboratoire peut confirmer une maladie.\n• L\'application ne connaît que cinq cas : feuille saine, alternariose, cladosporiose, mildiou et septoriose. Pour toute autre maladie, une autre plante ou un objet quelconque, elle peut donner une réponse fausse avec un score élevé.\n• Le modèle a appris les maladies uniquement sur des photos de laboratoire. Au champ, attendez-vous à beaucoup d\'erreurs.\n• L\'application ne conseille aucun traitement.</string>
+    <string name="modele_titre">À propos du modèle</string>
+    <string name="erreur_titre">Image non analysée</string>
+    <string name="projet">Projet de fin d\'année PFA 07, EMSI, 5IAD, 2026-2027.\nAbdelali SAHIA et Hibatallah BAETOUTY. Encadrant : Pr. Mohammed MESTARI.</string>
+</resources>

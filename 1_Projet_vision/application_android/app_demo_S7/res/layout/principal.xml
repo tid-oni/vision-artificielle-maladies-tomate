@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/defilement"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:clipToPadding="false">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingLeft="20dp" android:paddingRight="20dp"
+        android:paddingTop="20dp" android:paddingBottom="28dp">
+
+        <TextView style="@style/Titre" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/nom_court" android:accessibilityHeading="true" />
+        <TextView style="@style/Corps" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:text="@string/sous_titre" />
+
+        <!-- accueil -->
+        <LinearLayout android:id="@+id/accueil" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical">
+            <LinearLayout style="@style/Carte" android:background="@drawable/bandeau">
+                <TextView style="@style/Intertitre" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="@string/consigne_titre" />
+                <TextView style="@style/Corps" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:textColor="@color/encre" android:text="@string/consignes" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- attente -->
+        <LinearLayout android:id="@+id/attente" style="@style/Carte" android:visibility="gone"
+            android:gravity="center_vertical" android:orientation="horizontal">
+            <ProgressBar android:layout_width="32dp" android:layout_height="32dp" />
+            <TextView style="@style/Intertitre" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginLeft="16dp" android:text="@string/analyse_en_cours" />
+        </LinearLayout>
+
+        <!-- resultat -->
+        <LinearLayout android:id="@+id/resultat" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+            <LinearLayout android:id="@+id/verdict" style="@style/Carte" android:accessibilityLiveRegion="polite">
+                <ImageView android:id="@+id/image" android:layout_width="match_parent" android:layout_height="230dp"
+                    android:scaleType="fitCenter" android:contentDescription="@string/vu_par_modele" />
+                <TextView style="@style/Corps" android:textSize="12sp" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center"
+                    android:text="@string/vu_par_modele" />
+                <TextView android:id="@+id/surtitre" style="@style/Corps" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="12dp" />
+                <TextView android:id="@+id/classe" style="@style/Titre" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+                <TextView android:id="@+id/detail" style="@style/Corps" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="4dp" />
+                <TextView android:id="@+id/avertissement" style="@style/Corps" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="10dp" android:textColor="@color/encre"
+                    android:textStyle="bold" />
+            </LinearLayout>
+            <LinearLayout style="@style/Carte">
+                <TextView style="@style/Intertitre" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="@string/scores" android:accessibilityHeading="true" />
+                <LinearLayout android:id="@+id/barres" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:orientation="vertical" />
+                <TextView android:id="@+id/temps" style="@style/Corps" android:textSize="13sp"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/bloc_fiche" style="@style/Carte">
+                <TextView android:id="@+id/fiche_titre" style="@style/Intertitre" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:accessibilityHeading="true" />
+                <TextView android:id="@+id/fiche_texte" style="@style/Corps" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="6dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- erreur -->
+        <LinearLayout android:id="@+id/erreur" style="@style/Carte" android:background="@color/ambre_clair" android:visibility="gone">
+            <TextView style="@style/Intertitre" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/erreur_titre" />
+            <TextView android:id="@+id/erreur_texte" style="@style/Corps" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="@color/encre" />
+        </LinearLayout>
+
+        <Button android:id="@+id/bouton_photo" style="@style/Bouton" android:layout_marginTop="18dp"
+            android:background="@drawable/bouton_plein" android:textColor="@color/blanc" android:text="@string/photographier" />
+        <Button android:id="@+id/bouton_import" style="@style/Bouton"
+            android:background="@drawable/bouton_trait" android:textColor="@color/vert_fonce" android:text="@string/importer" />
+
+        <LinearLayout style="@style/Carte" android:layout_marginTop="20dp">
+            <TextView style="@style/Intertitre" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/limites_titre" android:accessibilityHeading="true" />
+            <TextView style="@style/Corps" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:text="@string/limites" />
+        </LinearLayout>
+        <LinearLayout style="@style/Carte">
+            <TextView style="@style/Intertitre" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/modele_titre" android:accessibilityHeading="true" />
+            <TextView android:id="@+id/modele_texte" style="@style/Corps" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textIsSelectable="true" />
+            <TextView style="@style/Corps" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="10dp" android:textSize="13sp" android:text="@string/projet" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,17 @@
+/* La toile d'une animation : une page pâle qui sort du bord droit de l'écran, comme les pages de l'application. */
+.atelier { display: flex; flex-direction: column; }
+.atelier-toile { display: block; width: 90rem; height: 50rem; flex: none; }
+.atelier-phrase { height: 7.4rem; margin-top: 1.5rem; display: flex; align-items: center; font-size: 2.62rem; line-height: 1.26; font-weight: 700; letter-spacing: -.018em; color: var(--encre); text-wrap: balance; max-width: 88rem; }
+.atelier-bas { display: flex; align-items: center; justify-content: space-between; margin-top: 1.5rem; }
+.atelier-points { display: flex; }
+.atelier-points button { width: min(2.9rem, calc(27rem / var(--n, 1))); height: 4.8rem; display: grid; place-items: center; }
+.atelier-points button::before { content: ""; width: 1.05rem; height: 1.05rem; border-radius: 50% 50% 50% 50%; background: rgba(16, 38, 26, .20); transition: background-color .3s, transform var(--t-vif) var(--r-vif); }
+.atelier-points button[data-vu]::before { background: var(--limbe); }
+.atelier-points button[aria-current]::before { transform: scale(1.62); background: radial-gradient(circle at 34% 28%, #fff 0 12%, transparent 26%), radial-gradient(circle at 66% 74%, #bff0b2, transparent 58%), var(--limbe); }
+.atelier-boutons { display: flex; gap: 1rem; }
+.atelier-boutons button { display: flex; align-items: center; gap: .8rem; height: 4.8rem; padding: 0 1.9rem 0 1.5rem; border-radius: 2.4rem; background: #dde8e0; color: var(--encre); font-weight: 700; font-size: 1.95rem; letter-spacing: -.012em; white-space: nowrap; transition: scale var(--t-vif) var(--r-vif), background-color .2s, color .2s, opacity .2s; }
+.atelier-boutons button:active { scale: .95; }
+.atelier-boutons svg { width: 2.3rem; height: 2.3rem; }
+.atelier-boutons svg .plein { fill: currentColor; }
+.atelier:not(.en-marche, .est-fini) [data-a="lecture"], .atelier.en-marche [data-a="pause"], .atelier.est-fini [data-a="rejouer"] { background: var(--encre); color: #f4faf5; }
+.atelier:not(.en-marche) [data-a="pause"], .atelier.est-fini [data-a="suivante"] { opacity: .45; }

@@ -1,0 +1,35 @@
+{
+ "sha256": "79dfff5273e5b483c8bf7905d0808d5062b56cd561290f65042dba9138f0cf96",
+ "normalisation": "brut",
+ "temperature": 1.50885,
+ "seuil": 0.324051,
+ "description": "Réseau MobileNetV3-Large, adapté à cinq classes de feuilles de tomate, exécuté sur le téléphone (LiteRT, 6,1 Mo).\nSur 1 083 photos de laboratoire de validation, jamais vues à l'entraînement : macro-F1 0,993 ; l'application répond dans 100 % des cas et se trompe dans 0,6 % de ses réponses.\nTest final, fait une seule fois. Sur 473 photos venues du web : 288 réponses fausses, macro-F1 0,31 ; 50 feuilles saines sur 59 ont été déclarées malades. Sur 1 083 autres photos de laboratoire : macro-F1 0,99. Ce modèle n'est pas prêt pour le champ.\nEmpreinte du modèle : 79dfff5273e5b483.\nSources des fiches, résumées avec nos mots : Penn State Extension, « Scouting and Identifying Tomato Diseases » ; UMass Extension, « Recognizing Tomato Blights » ; Ephytia (INRAE), fiches Alternaria et Passalora fulva.",
+ "avertissement": "Hors du laboratoire, ce résultat est souvent faux : sur 473 photos venues du web, 6 réponses sur 10 l'étaient, même avec une confiance élevée. Vérifiez les signes décrits plus bas.",
+ "classes": [
+  {
+   "titre": "Alternariose",
+   "fiche": "Champignon : Alternaria.\n\nCe que l'on observe souvent : des taches brunes à noires, avec des anneaux concentriques en forme de cible et parfois un halo jaune. Elles commencent en général sur les feuilles basses et âgées.\n\nÀ ne pas confondre avec : la septoriose, dont les taches sont plus petites et sans anneaux.\n\nDescription générale, à confirmer par un spécialiste.\n\nSources des fiches : Penn State Extension, UMass Extension, Ephytia (INRAE).",
+   "nom": "alternariose"
+  },
+  {
+   "titre": "Cladosporiose",
+   "fiche": "Champignon : Passalora fulva (ancien nom : Cladosporium fulvum).\n\nCe que l'on observe souvent : des taches diffuses, vert pâle à jaunes, sur le dessus de la feuille ; en dessous, au même endroit, un duvet brun olive. Fréquente sous serre mal aérée.\n\nÀ vérifier : le dessous de la feuille, que la photo ne montre pas toujours.\n\nDescription générale, à confirmer par un spécialiste.\n\nSources des fiches : Penn State Extension, UMass Extension, Ephytia (INRAE).",
+   "nom": "cladosporiose"
+  },
+  {
+   "titre": "Mildiou",
+   "fiche": "Agent : Phytophthora infestans.\n\nCe que l'on observe souvent : de grandes taches sombres, d'aspect humide, puis un feutrage blanc sous la feuille, au bord des taches, quand l'air est humide.\n\nÀ vérifier : le dessous de la feuille et les autres plants, car cette maladie peut progresser vite.\n\nDescription générale, à confirmer par un spécialiste.\n\nSources des fiches : Penn State Extension, UMass Extension, Ephytia (INRAE).",
+   "nom": "mildiou"
+  },
+  {
+   "titre": "Feuille saine",
+   "fiche": "Le modèle ne reconnaît pas de signe visible des quatre maladies qu'il connaît.\n\nCela ne prouve pas que la plante est saine : une maladie débutante, une autre maladie, une carence ou un symptôme sous la feuille peuvent passer inaperçus.\n\nEn cas de doute, observez plusieurs feuilles et demandez l'avis d'un spécialiste.",
+   "nom": "saine"
+  },
+  {
+   "titre": "Septoriose",
+   "fiche": "Champignon : Septoria lycopersici.\n\nCe que l'on observe souvent : de nombreuses petites taches rondes, au centre clair et au bord foncé, avec parfois de minuscules points noirs au centre. Elles commencent en général sur les feuilles basses.\n\nÀ ne pas confondre avec : l'alternariose, dont les taches sont plus grandes, avec des anneaux.\n\nDescription générale, à confirmer par un spécialiste.\n\nSources des fiches : Penn State Extension, UMass Extension, Ephytia (INRAE).",
+   "nom": "septoriose"
+  }
+ ]
+}

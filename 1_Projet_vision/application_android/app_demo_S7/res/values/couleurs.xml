@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fond">#F4F6F2</color>
+    <color name="carte">#FFFFFF</color>
+    <color name="trait">#DDE3D8</color>
+    <color name="encre">#1B2A1F</color>
+    <color name="encre2">#4D5C50</color>
+    <color name="vert">#1F6B3A</color>
+    <color name="vert_fonce">#154D29</color>
+    <color name="vert_clair">#E3F0E6</color>
+    <color name="ambre">#8A5300</color>
+    <color name="ambre_clair">#FCEFD8</color>
+    <color name="barre_fond">#E8ECE5</color>
+    <color name="barre">#9DB8A5</color>
+    <color name="blanc">#FFFFFF</color>
+</resources>

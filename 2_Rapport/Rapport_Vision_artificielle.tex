@@ -1,0 +1,407 @@
+% ======================================================================
+%  Nom du professeur et titre du module
+%  Nom du professeur, affiché sur la page de garde :
+\newcommand{\professeur}{Pr. Houda ORCHI}
+%  Titre exact du module, à corriger ici si besoin :
+\newcommand{\module}{Vision artificielle}
+% ======================================================================
+%  Compilation, depuis ce dossier : latexmk -pdf Rapport_Vision_artificielle.tex
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx,tgtermes,amsmath}
+\usepackage[a4paper,margin=2.2cm,top=2.1cm,bottom=2.0cm,headheight=14pt]{geometry}
+\usepackage{microtype,graphicx,xcolor,booktabs,colortbl,tabularx,array,icomma,enumitem}
+\usepackage{caption,titlesec,fancyhdr,float,pgfplots}
+\pgfplotsset{compat=1.16}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Reconnaissance des maladies de la feuille de tomate par vision artificielle},
+  pdfauthor={Abdelali SAHIA, Hibatallah BAETOUTY}}
+\graphicspath{{figures/}}
+
+\definecolor{vert}{HTML}{0A7D38}
+\definecolor{orange}{HTML}{D9601A}
+\definecolor{gris}{HTML}{55595C}
+
+\titleformat{\section}{\Large\bfseries\color{vert}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\frenchsetup{StandardLists=true,SmallCapsFigTabCaptions=false}
+\setlist{topsep=2pt,itemsep=2pt,parsep=0pt,leftmargin=1.4em}
+\captionsetup{font=small,labelfont={bf,color=vert},skip=5pt}
+\addto\captionsfrench{\def\tablename{Tableau}\def\figurename{Figure}}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\renewcommand{\arraystretch}{1.12}
+\setcounter{tocdepth}{1}
+
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small\color{gris}\module{} | Maladies de la feuille de tomate}
+\fancyhead[R]{\small\color{gris}SAHIA -- BAETOUTY | EMSI 5IAD}
+\fancyfoot[C]{\small\thepage}
+
+% Matrice de confusion : #1 = titre, #2 = lignes « rang/total/{valeurs} »
+\newcommand{\matrice}[2]{%
+\begin{tikzpicture}[x=1.12cm,y=0.86cm,font=\small]
+  \node[font=\small\bfseries] at (3,0.45) {#1};
+  \foreach \l/\t/\vals in {#2}{
+    \foreach [count=\c] \v in \vals {
+      \pgfmathtruncatemacro{\p}{round(\v/\t*100)}
+      \pgfmathtruncatemacro{\q}{min(100,\p+3)}
+      \fill[vert!\q!white,draw=white,line width=1pt] (\c-0.5,-\l+0.5) rectangle (\c+0.5,-\l-0.5);
+      \ifnum\p>50 \node[white,font=\small\bfseries] at (\c,-\l) {\v};\else \node at (\c,-\l) {\v};\fi
+    }}
+  \foreach [count=\i] \n in {Alt.,Clad.,Mild.,Saine,Sept.}{
+    \node[font=\footnotesize,anchor=base] at (\i,-5.95) {\n};
+    \node[font=\footnotesize,anchor=east] at (0.45,-\i) {\n};}
+  \node[font=\footnotesize,text=gris] at (3,-6.6) {classe annoncée};
+  \node[font=\footnotesize,text=gris,rotate=90] at (-0.6,-3) {classe réelle};
+\end{tikzpicture}}
+
+\begin{document}
+
+% ---------------------------------------------------------------- Page de garde
+\begin{titlepage}
+\centering
+\includegraphics[width=9.2cm]{logo_emsi.png}\par
+\vspace{0.7cm}
+{\large Cycle ingénieur -- 5IAD}\par
+\vspace{1.3cm}
+{\large Module : \textbf{\module}}\par
+\vspace{0.9cm}
+{\color{vert}\rule{\textwidth}{1.2pt}}\par
+\vspace{0.55cm}
+{\Large\bfseries RAPPORT DE PROJET\par}
+\vspace{0.5cm}
+{\huge\bfseries\color{vert} Reconnaissance des maladies\\[5pt] de la feuille de tomate\\[5pt] par vision artificielle\par}
+\vspace{0.55cm}
+{\color{vert}\rule{\textwidth}{1.2pt}}\par
+\vspace{0.9cm}
+\foreach \f in {alternariose,cladosporiose,mildiou,septoriose,saine}{%
+  \includegraphics[width=2.75cm]{feuille_\f.png}\hspace{0.18cm}}\par
+\vspace{1.3cm}
+{\renewcommand{\arraystretch}{1.5}\large
+\begin{tabular}{r@{\hspace{0.8em}}l}
+Réalisé par : & \textbf{Abdelali SAHIA} et \textbf{Hibatallah BAETOUTY}\\
+Encadré par : & \textbf{\professeur}\\
+\end{tabular}}\par
+\vfill
+{\large Année universitaire : 2026 -- 2027}
+\end{titlepage}
+\setcounter{page}{2}
+
+% ---------------------------------------------------------------- Résumé
+\section*{Résumé}
+Nous avons construit un système qui regarde la photo d'une feuille de tomate et propose une réponse parmi cinq : alternariose, cladosporiose, mildiou, septoriose ou feuille saine. Cinq réseaux de neurones sont comparés. Le meilleur compromis, MobileNetV3-Large, est réentraîné sur nos images puis installé dans une application Android qui fonctionne sans Internet.
+
+Le résultat a deux faces. Sur 1\,083 photos de laboratoire jamais vues, le modèle ne fait que \textbf{7 erreurs} (macro-F1 de \textbf{0,992}). Sur 473 photos venues du web, il fait \textbf{288 erreurs} (macro-F1 de \textbf{0,314}). Un très bon score de laboratoire ne dit donc pas ce que vaut le modèle ailleurs. Mesurer cette chute honnêtement, puis chercher d'où elle vient, est le c\oe ur de ce travail.
+
+\textbf{Mots-clés :} vision artificielle, classification d'images, réseau convolutionnel, transfert d'apprentissage, Grad-CAM, changement de domaine, Android.
+
+{\small\color{gris} Ce rapport est une version courte de notre projet de fin d'année (PFA 07), mené sur le même sujet. Tous les chiffres viennent de ses mesures.\par}
+
+\renewcommand{\contentsname}{Sommaire}
+\tableofcontents
+\clearpage
+
+% ---------------------------------------------------------------- 1
+\section{Contexte, problème et objectif}
+Plusieurs maladies de la tomate laissent des signes visibles sur les feuilles : taches, anneaux, jaunissement. Une photo contient donc des indices qu'un réseau de neurones peut apprendre à reconnaître.
+
+\begin{figure}[H]
+\centering\small
+\begin{tabular}{@{}c@{\hspace{5pt}}c@{\hspace{5pt}}c@{\hspace{5pt}}c@{\hspace{5pt}}c@{}}
+\includegraphics[width=3.1cm]{feuille_alternariose.png}&
+\includegraphics[width=3.1cm]{feuille_cladosporiose.png}&
+\includegraphics[width=3.1cm]{feuille_mildiou.png}&
+\includegraphics[width=3.1cm]{feuille_septoriose.png}&
+\includegraphics[width=3.1cm]{feuille_saine.png}\\[2pt]
+\textbf{Alternariose}&\textbf{Cladosporiose}&\textbf{Mildiou}&\textbf{Septoriose}&\textbf{Feuille saine}\\
+taches brunes&taches jaunes&grandes taches&nombreuses petites&aucun signe\\
+en anneaux&diffuses&sombres&taches rondes&visible
+\end{tabular}
+\caption{Les cinq classes du projet et leurs signes habituels. Images : PlantVillage \cite{pv}.}
+\end{figure}
+
+\textbf{Le problème.} Sur PlantVillage, le jeu d'images public le plus utilisé, beaucoup de modèles dépassent 99\,\% d'exactitude. Mais ce sont des feuilles coupées, posées sur un fond uni. Dans l'étude de Mohanty et al. \cite{mohanty}, le même modèle passe de 99,35\,\% à environ 31\,\% sur des photos d'une autre origine. On appelle cela un \emph{changement de domaine}.
+
+\textbf{Notre objectif} n'est donc pas seulement d'obtenir un bon score. Nous voulons :
+\begin{itemize}
+\item reconnaître les cinq états avec un modèle assez léger pour un téléphone ;
+\item mesurer ce qu'il vaut vraiment sur des photos d'une autre origine ;
+\item comprendre ses erreurs et lui permettre de dire \og je ne sais pas \fg.
+\end{itemize}
+
+% ---------------------------------------------------------------- 2
+\section{Les données}
+Deux sources sont utilisées, avec deux rôles différents.
+\begin{itemize}
+\item \textbf{PlantVillage \cite{pv} : photos de laboratoire.} 7\,209 images après le retrait de 14 doublons. Elles servent à apprendre, à choisir le modèle et au test interne.
+\item \textbf{PlantDoc \cite{plantdoc} : photos du web.} 473 images relues par nous : fonds chargés, plusieurs feuilles, lumières variées. Elles servent \emph{uniquement} au test externe.
+\end{itemize}
+
+\begin{table}[H]
+\centering\small
+\caption{Nombre d'images par classe et par jeu.}
+\begin{tabularx}{0.95\textwidth}{lYYYY!{\color{gris}\vrule}Y}
+\toprule
+& \multicolumn{4}{c!{\color{gris}\vrule}}{\textbf{PlantVillage (laboratoire)}} & \textbf{PlantDoc (web)}\\
+Classe & Entraînement & Validation & Test interne & Total & Test externe\\
+\midrule
+Alternariose & 697 & 152 & 151 & 1\,000 & 80\\
+Cladosporiose & 667 & 144 & 141 & 952 & 87\\
+Mildiou & 1\,325 & 287 & 289 & 1\,901 & 105\\
+Feuille saine & 1\,108 & 236 & 241 & 1\,585 & 59\\
+Septoriose & 1\,246 & 264 & 261 & 1\,771 & 142\\
+\midrule
+\textbf{Total} & \textbf{5\,043} & \textbf{1\,083} & \textbf{1\,083} & \textbf{7\,209} & \textbf{473}\\
+Part & 70\,\% & 15\,\% & 15\,\% & 100\,\% & --\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Une fuite de données corrigée.} La même feuille est parfois photographiée plusieurs fois. Dans notre premier découpage, 144 feuilles se trouvaient dans plusieurs jeux à la fois : le modèle pouvait être testé sur une feuille déjà vue. Nous avons refait le découpage \emph{par feuille}, grâce au code présent dans le nom des fichiers. Toutes les photos portant le même code sont maintenant dans un seul jeu.
+
+% ---------------------------------------------------------------- 3
+\section{La démarche}
+La figure~\ref{fig:demarche} résume le projet. Tout se prépare sur l'ordinateur ; seul le modèle final passe sur le téléphone.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\footnotesize,
+  b/.style={draw=vert,fill=vert!7,rounded corners=3pt,align=center,minimum height=1.45cm,text width=2.62cm,inner sep=3pt},
+  t/.style={b,draw=orange,fill=orange!8},
+  f/.style={-{Latex[length=2.2mm]},thick,color=gris}]
+\node[b] (a) {\textbf{1. Données}\\nettoyage, découpage par feuille};
+\node[b,right=0.5cm of a] (b) {\textbf{2. Entraînement}\\5 réseaux,\\5 essais chacun};
+\node[b,right=0.5cm of b] (c) {\textbf{3. Choix}\\sur la validation seulement};
+\node[b,right=0.5cm of c] (d) {\textbf{4. Réglages}\\confiance, seuil, format du fichier};
+\node[b,right=0.5cm of d] (e) {\textbf{5. Test final}\\une seule fois, tout est figé};
+\foreach \x/\y in {a/b,b/c,c/d,d/e} \draw[f] (\x)--(\y);
+\node[t,below=1.15cm of a] (p) {\textbf{Photo}\\appareil photo ou galerie};
+\node[t,right=0.5cm of p] (q) {\textbf{Prétraitement}\\redressement, $224\times224$ pixels};
+\node[t,right=0.5cm of q] (r) {\textbf{Réseau}\\MobileNetV3-Large, en local};
+\node[t,right=0.5cm of r] (s) {\textbf{Confiance}\\au-dessus du seuil ?};
+\node[t,right=0.5cm of s] (u) {\textbf{Réponse}\\ou \og résultat incertain \fg};
+\foreach \x/\y in {p/q,q/r,r/s,s/u} \draw[f] (\x)--(\y);
+\draw[f] (d.south) -- ++(0,-0.52) -| node[pos=0.25,above=-1pt,font=\footnotesize]{modèle et réglages} (r.north);
+\node[above=2pt of a.north west,anchor=south west,color=vert,font=\footnotesize\bfseries] {ORDINATEUR};
+\node[above=2pt of p.north west,anchor=south west,color=orange,font=\footnotesize\bfseries] {TÉLÉPHONE};
+\end{tikzpicture}
+\caption{Les étapes du projet : apprentissage sur l'ordinateur, utilisation sur le téléphone.}
+\label{fig:demarche}
+\end{figure}
+
+Trois règles rendent le résultat crédible :
+\begin{enumerate}
+\item \textbf{Choisir sans regarder le test.} Le réseau, les augmentations, le seuil et le format sont choisis sur la validation. Les deux jeux de test sont évalués une seule fois, le 25 décembre 2026, quand tout est figé.
+\item \textbf{Écrire les règles avant les calculs.} Chaque choix suit une règle écrite à l'avance, même quand le résultat nous déplaît.
+\item \textbf{Répéter.} Chaque réseau est entraîné cinq fois avec cinq tirages aléatoires (graines) différents. Nous donnons la moyenne, pas le meilleur essai.
+\end{enumerate}
+
+\textbf{La mesure principale est le macro-F1.} Pour chaque classe $c$, le F1 combine les bonnes réponses (VP), les fausses alertes (FP) et les oublis (FN). Le macro-F1 est la moyenne des cinq classes, avec le même poids pour chacune :
+\[
+F1_c=\frac{2\,VP_c}{2\,VP_c+FP_c+FN_c}\qquad\qquad \text{macro-F1}=\frac{1}{5}\sum_{c=1}^{5}F1_c
+\]
+
+% ---------------------------------------------------------------- 4
+\section{Les approches de vision utilisées}
+\subsection{Prétraitement et augmentation}
+Chaque photo est redressée, réduite à $224\times224$ pixels, puis ses valeurs sont normalisées. Le téléphone refait exactement le même calcul que l'ordinateur : sinon, le même modèle peut donner une autre réponse.
+
+L'augmentation crée des variantes des images d'entraînement : symétrie, rotation de $\pm15$°, zoom de $\pm10\,\%$, luminosité de $\pm10\,\%$. La teinte n'est jamais changée, car la couleur fait partie du symptôme.
+
+\subsection{Réseaux convolutionnels et transfert d'apprentissage}
+Un réseau convolutionnel (CNN) empile des filtres. Les premiers voient des bords et des couleurs, les derniers des motifs plus complexes. Tout apprendre depuis zéro demande beaucoup d'images. Le \textbf{transfert d'apprentissage} part d'un réseau déjà entraîné sur ImageNet, une grande base d'images générales. Il se fait en deux temps :
+\begin{itemize}
+\item \textbf{réseau gelé} : seule la dernière couche apprend nos cinq classes ;
+\item \textbf{réglage fin} : tout le réseau est ensuite réentraîné doucement sur nos images.
+\end{itemize}
+
+Nous comparons un petit CNN écrit par nous et entraîné depuis zéro à quatre réseaux légers préentraînés : MobileNetV3-Small et Large \cite{mnv3}, EfficientNet-B0 \cite{effnet} et MobileNetV2 \cite{mnv2}.
+
+\subsection{Confiance et refus de répondre}
+Un réseau donne toujours une réponse, même quand il ne sait pas. Nous ajoutons deux étapes. La \textbf{calibration} \cite{guo} divise les scores par une température ($T=1,509$) pour corriger une confiance trop haute. Puis un \textbf{seuil} ($\tau=0,324$) décide : si la confiance est plus basse, l'application affiche \og Résultat incertain \fg.
+
+\subsection{Grad-CAM : où regarde le modèle ?}
+Grad-CAM \cite{gradcam} dessine une carte de chaleur sur l'image. Les zones fortes sont celles qui ont le plus compté dans la réponse. Nous l'utilisons pour vérifier si le modèle regarde la feuille ou le fond.
+
+% ---------------------------------------------------------------- 5
+\section{Les résultats}
+\subsection{Quel réseau choisir ?}
+\begin{table}[H]
+\centering\small
+\caption{Macro-F1 des réseaux (moyenne de cinq entraînements), taille et temps de calcul du réseau seul sur un Samsung Galaxy A17. Les choix sont faits sur la validation ; les tests sont lus après.}
+\label{tab:reseaux}
+\begin{tabularx}{\textwidth}{l>{\bfseries}YYYYY}
+\toprule
+Réseau & Validation & Test interne & Test externe & Fichier (Mo) & Temps (ms)\\
+\midrule
+CNN maison, depuis zéro & 0,803 & 0,803 & 0,200 & 1,0 & 43,2\\
+\multicolumn{6}{l}{\emph{Réseaux préentraînés, gelés, avec augmentation}}\\
+MobileNetV2 & 0,910 & 0,909 & 0,243 & 8,9 & 24,9\\
+MobileNetV3-Small & 0,908 & 0,927 & 0,230 & 3,8 & 6,3\\
+EfficientNet-B0 & 0,937 & 0,939 & 0,255 & 16,1 & 58,3\\
+MobileNetV3-Large & 0,950 & 0,954 & 0,240 & 11,9 & 20,7\\
+\multicolumn{6}{l}{\emph{Réglage fin de tout le réseau, sans augmentation}}\\
+MobileNetV3-Small & 0,982 & 0,986 & 0,287 & 3,8 & 6,3\\
+\rowcolor{vert!12} MobileNetV3-Large (retenu) & 0,993 & 0,993 & 0,337 & 11,9 & 20,7\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Le transfert aide nettement.} Les quatre réseaux préentraînés dépassent notre CNN de 0,106 à 0,151 sur le test interne.
+\item \textbf{Le réglage fin aide encore.} MobileNetV3-Small passe de 0,944 (gelé, sans augmentation) à 0,982 sur la validation.
+\item \textbf{L'augmentation n'est pas gardée.} Après réglage fin, elle rend le modèle un peu plus robuste (+0,0099), mais notre règle demandait au moins +0,01. Nous avons respecté la règle.
+\item \textbf{MobileNetV3-Large est retenu.} Il résiste mieux que le Small aux images floues, sombres ou bruitées : robustesse moyenne de 0,934 contre 0,888 (figure~\ref{fig:robustesse}). EfficientNet-B0, réglé de la même façon, n'est pas meilleur de façon établie, et il est presque trois fois plus lent.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{degradations.png}\\[6pt]
+\begin{tikzpicture}
+\begin{axis}[ybar,width=0.95\textwidth,height=5.3cm,bar width=13pt,ymin=0.7,ymax=1.02,
+  symbolic x coords={Luminosité,Contraste,Flou,Bruit,JPEG,Recadrage},xtick=data,enlarge x limits=0.1,
+  axis lines*=left,ymajorgrids,grid style={gris!20},ytick={0.7,0.8,0.9,1},
+  tick label style={font=\small},ylabel={macro-F1},ylabel style={font=\small},
+  yticklabel style={/pgf/number format/use comma},
+  nodes near coords,every node near coord/.append style={font=\scriptsize,/pgf/number format/.cd,use comma,fixed,fixed zerofill,precision=2},
+  legend style={font=\small,draw=none,at={(0.5,1.04)},anchor=south,legend columns=2,/tikz/every even column/.append style={column sep=10pt}},
+  legend image code/.code={\fill[#1] (0cm,-0.08cm) rectangle (0.32cm,0.14cm);}]
+\addplot[fill=gris!45,draw=none] coordinates {(Luminosité,0.943)(Contraste,0.913)(Flou,0.861)(Bruit,0.857)(JPEG,0.923)(Recadrage,0.831)};
+\addplot[fill=vert,draw=none] coordinates {(Luminosité,0.969)(Contraste,0.960)(Flou,0.908)(Bruit,0.950)(JPEG,0.948)(Recadrage,0.868)};
+\legend{MobileNetV3-Small,MobileNetV3-Large}
+\end{axis}
+\end{tikzpicture}
+\caption{Résistance aux images abîmées par calcul. En haut : la même feuille au niveau le plus fort. En bas : macro-F1 moyen sur tous les niveaux (validation, moyenne de cinq entraînements après réglage fin) ; l'axe commence à 0,7. Image : PlantVillage \cite{pv}.}
+\label{fig:robustesse}
+\end{figure}
+
+\subsection{Le modèle final : du laboratoire au web}
+Le modèle installé sur le téléphone est l'un des cinq entraînements, fixé à l'avance. Son fichier est allégé au format FP16 : 6,1\,Mo au lieu de 11,9, sans changer une seule réponse sur le test interne.
+
+\begin{table}[H]
+\centering\small
+\caption{Le modèle livré sur les deux jeux de test.}
+\begin{tabularx}{0.95\textwidth}{lYY}
+\toprule
+& \textbf{Test interne} (laboratoire) & \textbf{Test externe} (web)\\
+\midrule
+Images & 1\,083 & 473\\
+Macro-F1 & \textbf{0,992} & \textbf{0,314}\\
+Intervalle à 95\,\% & $[0,985\,;\,0,998]$ & $[0,272\,;\,0,355]$\\
+Exactitude & 99,4\,\% & 39,1\,\%\\
+Erreurs & 7 & 288\\
+Feuilles saines déclarées malades & 0 sur 241 & 50 sur 59\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{C'est le résultat le plus important du projet.} Hors du laboratoire, le modèle se trompe plus souvent qu'il n'a raison. Il fait mieux que le hasard (macro-F1 d'environ 0,20), mais il n'est pas prêt pour le champ.
+
+% ---------------------------------------------------------------- 6
+\section{Comprendre l'écart entre laboratoire et terrain}
+\subsection{Quelles erreurs ?}
+\begin{figure}[H]
+\centering
+\matrice{Test interne (laboratoire)}{1/151/{149,1,1,0,0},2/141/{1,140,0,0,0},3/289/{0,0,289,0,0},4/241/{0,0,0,241,0},5/261/{3,1,0,0,257}}\hspace{0.5cm}%
+\matrice{Test externe (web)}{1/80/{48,0,25,0,7},2/87/{13,1,70,0,3},3/105/{11,1,92,1,0},4/59/{7,1,35,9,7},5/142/{75,2,30,0,35}}
+\caption{Matrices de confusion du modèle livré, en nombre d'images. La diagonale contient les bonnes réponses ; plus la case est verte, plus la part de la classe réelle est grande.}
+\label{fig:confusion}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar,width=0.95\textwidth,height=5.2cm,bar width=15pt,ymin=0,ymax=1.12,
+  symbolic x coords={Alternariose,Cladosporiose,Mildiou,Feuille saine,Septoriose},xtick=data,enlarge x limits=0.13,
+  axis lines*=left,ymajorgrids,grid style={gris!20},ytick={0,0.5,1},
+  tick label style={font=\small},ylabel={F1},ylabel style={font=\small},
+  yticklabel style={/pgf/number format/use comma},
+  nodes near coords,every node near coord/.append style={font=\scriptsize,/pgf/number format/.cd,use comma,fixed,fixed zerofill,precision=2},
+  legend style={font=\small,draw=none,at={(0.5,1.04)},anchor=south,legend columns=2,/tikz/every even column/.append style={column sep=10pt}},
+  legend image code/.code={\fill[#1] (0cm,-0.08cm) rectangle (0.32cm,0.14cm);}]
+\addplot[fill=vert,draw=none] coordinates {(Alternariose,0.980263)(Cladosporiose,0.989399)(Mildiou,0.998273)(Feuille saine,1)(Septoriose,0.992278)};
+\addplot[fill=orange,draw=none] coordinates {(Alternariose,0.410256)(Cladosporiose,0.021739)(Mildiou,0.515406)(Feuille saine,0.260870)(Septoriose,0.360825)};
+\legend{Test interne (laboratoire),Test externe (web)}
+\end{axis}
+\end{tikzpicture}
+\caption{F1 du modèle livré pour chaque classe : la chute touche les cinq classes.}
+\end{figure}
+
+Sur le web, 86\,\% des réponses sont \og mildiou \fg{} ou \og alternariose \fg, alors que ces deux classes ne forment que 39\,\% des photos. Les confusions les plus fréquentes sont la septoriose prise pour l'alternariose (75) et la cladosporiose prise pour le mildiou (70). Une seule cladosporiose sur 87 est reconnue.
+
+\subsection{Le modèle regarde-t-il la feuille ?}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.93\textwidth]{gradcam.png}
+\caption{Cartes Grad-CAM sur des images de validation (laboratoire). Plus l'orange est dense, plus la zone a compté. Sous l'image : classe réelle, classe annoncée si elle est fausse, confiance avant calibration. La quatrième erreur vient sans doute de l'étiquette : le nom du fichier annonce une feuille saine. Images : PlantVillage \cite{pv}.}
+\label{fig:gradcam}
+\end{figure}
+
+En laboratoire, le point le plus fort de la carte est sur la feuille pour 92\,\% des images. Sur les photos du web, ce n'est plus que 72\,\% : le modèle semble s'accrocher plus souvent au décor.
+
+Nous avons aussi effacé une partie de l'image, sur la validation. Sans le fond, le macro-F1 reste à 0,917. Sans la feuille, il tombe à 0,348, mais le hasard donnerait 0,196. \textbf{Le fond des photos de laboratoire contient donc un indice sur la maladie}, ce qui ne devrait pas arriver. Noyan \cite{noyan} avait déjà montré ce défaut de PlantVillage. Ce n'est pas la seule cause : recadrer la feuille sur les photos du web ne fait monter le score que de 0,315 à 0,342, sur les 470 photos où c'est possible.
+
+\subsection{Le refus de répondre suffit-il ?}
+Non. Notre seuil a été réglé sur des photos de laboratoire, que le modèle reconnaît presque toutes. Il est donc très bas. Sur le web, l'application répond à toutes les photos, avec une confiance moyenne de 87\,\% pour seulement 39\,\% de bonnes réponses. Un seuil plus sévère (0,909) ferait répondre à 58\,\% des photos, mais 55,6\,\% de ces réponses resteraient fausses. \textbf{Une confiance élevée n'est pas une preuve.}
+
+% ---------------------------------------------------------------- 7
+\section{L'application Android}
+\begin{minipage}[t]{0.50\textwidth}
+\vspace{0pt}
+L'utilisateur photographie une feuille ou choisit une image. L'application affiche la classe proposée, la confiance, les cinq scores et les signes à vérifier.
+\begin{itemize}
+\item \textbf{Tout se passe sur le téléphone.} Aucune connexion, aucune photo envoyée.
+\item \textbf{Mêmes réponses que sur l'ordinateur} pour les 1\,580 images comparées.
+\item \textbf{Rapide} : environ 28\,ms pour une petite image, et 0,4\,s pour une photo de 12 millions de pixels (Galaxy A17).
+\item \textbf{Honnête} : sous chaque réponse, un avertissement rappelle que le modèle se trompe souvent hors du laboratoire.
+\end{itemize}
+C'est une \textbf{aide à l'observation, jamais un diagnostic}. L'application ne propose aucun traitement.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}
+\vspace{0pt}\centering
+\fcolorbox{gris!40}{white}{\includegraphics[width=0.45\linewidth]{ecran_reponse.png}}\hfill
+\fcolorbox{gris!40}{white}{\includegraphics[width=0.45\linewidth]{ecran_incertain.png}}
+\captionsetup{hypcap=false}\captionof{figure}{Une réponse, puis un refus sur une image abîmée exprès.}
+\end{minipage}
+
+% ---------------------------------------------------------------- 8
+\section{Limites, conclusion et perspectives}
+\textbf{Limites.} Aucun spécialiste des maladies des plantes n'a relu les étiquettes. Le modèle ne connaît que cinq états : devant une autre plante ou une autre maladie, il choisira quand même l'un des cinq. Les photos externes viennent du web, pas d'un champ marocain. Un seul téléphone a été mesuré.
+
+\textbf{Conclusion.} Nous avons mené un projet de vision complet, des images jusqu'à l'application. Le transfert d'apprentissage et le réglage fin donnent un modèle léger, rapide et presque parfait en laboratoire (0,992). Mais il tombe à 0,314 sur des photos du web. La leçon est claire : \textbf{un modèle de vision doit être testé sur des images d'une autre origine que celles de son apprentissage.}
+
+\textbf{Perspectives.}
+\begin{itemize}
+\item Prendre quelques centaines de photos au champ, au Maroc, avec le téléphone visé.
+\item Entraîner avec des fonds variés, pour que le modèle regarde la lésion et non le décor.
+\item Faire relire les étiquettes par des spécialistes.
+\item Apprendre au système à reconnaître une image qu'il ne connaît pas.
+\end{itemize}
+
+% ---------------------------------------------------------------- Références
+\begingroup
+\small
+\renewcommand{\refname}{Références}
+\begin{thebibliography}{9}\NoAutoSpacing
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{pv} PlantVillage Dataset, dépôt public. \url{https://github.com/spMohanty/PlantVillage-Dataset}
+\bibitem{mohanty} S. P. Mohanty, D. P. Hughes, M. Salathé. \emph{Using Deep Learning for Image-Based Plant Disease Detection}. Frontiers in Plant Science, 2016.
+\bibitem{plantdoc} D. Singh et al. \emph{PlantDoc: A Dataset for Visual Plant Disease Detection}. CoDS-COMAD, 2020.
+\bibitem{mnv3} A. Howard et al. \emph{Searching for MobileNetV3}. ICCV, 2019.
+\bibitem{effnet} M. Tan, Q. V. Le. \emph{EfficientNet: Rethinking Model Scaling for CNNs}. ICML, 2019.
+\bibitem{mnv2} M. Sandler et al. \emph{MobileNetV2: Inverted Residuals and Linear Bottlenecks}. CVPR, 2018.
+\bibitem{guo} C. Guo et al. \emph{On Calibration of Modern Neural Networks}. ICML, 2017.
+\bibitem{gradcam} R. R. Selvaraju et al. \emph{Grad-CAM: Visual Explanations from Deep Networks}. ICCV, 2017.
+\bibitem{noyan} M. A. Noyan. \emph{Uncovering Bias in the PlantVillage Dataset}. arXiv:2206.04374, 2022.
+\end{thebibliography}
+\endgroup
+
+\end{document}

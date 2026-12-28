@@ -1,0 +1,16 @@
+{
+ "modele": "E2_RC_aucune_g42",
+ "variante": "fp16",
+ "fichier": "exports/S7/E2_RC_aucune_g42_fp16.tflite",
+ "octets": 6061372,
+ "sha256": "79dfff5273e5b483c8bf7905d0808d5062b56cd561290f65042dba9138f0cf96",
+ "normalisation": "brut",
+ "temperature": 1.50885,
+ "seuil": 0.324051,
+ "regle_seuil": "regle principale",
+ "macro_f1_validation": 0.993053,
+ "provisoire": false,
+ "aucun_format_conforme": false,
+ "commande_calibration": "--nom E2_RC_aucune_g42 --exp E2 --regime RC --bras aucune --p95 S7/annexes/latence_android_S7.json",
+ "description_app": "Réseau MobileNetV3-Large, adapté à cinq classes de feuilles de tomate, exécuté sur le téléphone (LiteRT, 6,1 Mo).\nSur 1 083 photos de laboratoire de validation, jamais vues à l'entraînement : macro-F1 0,993 ; l'application répond dans 100 % des cas et se trompe dans 0,6 % de ses réponses.\nSur des photos prises au champ, attendez-vous à des résultats plus faibles.\nEmpreinte du modèle : 79dfff5273e5b483."
+}

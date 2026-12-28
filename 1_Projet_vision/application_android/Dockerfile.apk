@@ -1,0 +1,28 @@
+# PFA 07 - Jalon S6 - Chaine de construction de l'application de parite Android
+#
+# Construction sans Gradle : javac + d8 + aapt2 + apksigner, a partir des
+# outils officiels du SDK Android. Aucun outil n'est installe sous Windows.
+#
+#   docker build -t pfa07:apk -f outils/android/Dockerfile.apk outils/android
+#
+# Versions figees : JDK 17 (Temurin), command-line tools 11076708,
+# plate-forme android-35, build-tools 35.0.0. Les AAR LiteRT sont telecharges
+# par construire_apk.sh, empreintes SHA-256 consignees dans le journal.
+FROM eclipse-temurin:17-jdk
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends unzip zip wget ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+
+ENV ANDROID_HOME=/opt/android
+RUN mkdir -p $ANDROID_HOME/cmdline-tools \
+ && wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O /tmp/ct.zip \
+ && unzip -q /tmp/ct.zip -d $ANDROID_HOME/cmdline-tools \
+ && mv $ANDROID_HOME/cmdline-tools/cmdline-tools $ANDROID_HOME/cmdline-tools/latest \
+ && rm /tmp/ct.zip \
+ && yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null \
+ && $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-35" "build-tools;35.0.0" > /dev/null \
+ && sha256sum $ANDROID_HOME/platforms/android-35/android.jar > /opt/android/empreintes_sdk.txt
+
+ENV PATH=$PATH:/opt/android/build-tools/35.0.0
+WORKDIR /app

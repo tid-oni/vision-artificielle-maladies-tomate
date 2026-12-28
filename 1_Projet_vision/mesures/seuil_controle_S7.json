@@ -1,0 +1,20 @@
+{
+ "modele": "E2_RC_aucune_g42",
+ "variante": "fp16",
+ "sha256": "79dfff5273e5b483c8bf7905d0808d5062b56cd561290f65042dba9138f0cf96",
+ "temperature": 1.50885,
+ "seuil_livre": 0.324051,
+ "seuil_controle": 0.909033,
+ "regle": "regle principale",
+ "seuils_par_pli": [
+  0.912805,
+  0.905312,
+  0.90277,
+  0.914347,
+  0.919954
+ ],
+ "regles_par_pli": [
+  "regle principale"
+ ],
+ "images_degradees": 31407
+}

@@ -1,0 +1,20 @@
+<body data-decor="serre">
+<div id="attente" role="status" aria-label="La présentation se prépare"><svg viewBox="0 0 64 88" aria-hidden="true"><defs><clipPath id="contour"><path d="M32 4C32 4 6 38 6 57a26 26 0 0 0 52 0C58 38 32 4 32 4z"/></clipPath></defs><g clip-path="url(#contour)"><rect class="niveau" width="64" height="88"/></g><path class="bord" d="M32 4C32 4 6 38 6 57a26 26 0 0 0 52 0C58 38 32 4 32 4z"/></svg></div>
+<div class="decor" aria-hidden="true">
+  <div class="serres"><i data-h="aube"></i><i data-h="jour"></i><i data-h="dore"></i><i data-h="nuit"></i></div>
+  <div class="decor-voile"></div><div class="decor-cote"></div>
+</div>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="decor-avant" aria-hidden="true"><img class="avant-tige" alt=""><img class="avant-feuille" alt=""></div>
+<main id="plateau"><section id="toile" aria-label="Animation"></section></main>
+<canvas id="nappe" aria-hidden="true"></canvas>
+<aside id="notes" class="verre" aria-label="Notes orales" hidden></aside>
+<nav id="barre" aria-label="Navigation"><div class="eau"><i id="avance"></i></div>
+  <button type="button" class="onglet" data-va="retour"></button><button type="button" class="onglet" data-va="sommaire" aria-expanded="false"></button>
+  <button type="button" class="onglet" data-va="notes" aria-pressed="false"></button><button type="button" class="onglet" data-va="plein"></button>
+</nav>
+<button type="button" id="goutte" data-va="suite" aria-label="Suite"><canvas aria-hidden="true"></canvas><span></span></button>
+<div class="fond-tiroir" data-ferme></div>
+<section id="tiroir" class="tiroir" role="dialog" aria-modal="true" aria-label="Sommaire" inert></section>
+<div id="annonce" role="status"></div>
+<div id="impression"></div>
