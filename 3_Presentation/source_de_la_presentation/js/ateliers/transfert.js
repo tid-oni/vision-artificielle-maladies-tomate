@@ -54,6 +54,8 @@ function bande(g, { q = 1, appris = 0, gele = 1, regle = 0, bouge = 0, p = 0, o 
 }
 
 // ---------------------------------------------------------------- les vraies courbes
+/** Les noms des deux moments, écrits sur la courbe. La version de 10 minutes les change. */
+export const REPERES = { gele: 'étape 1 : gelé', fin: 'étape 2 : réglage fin' };
 /** bas : le bas de l'axe (0,90 ou 0) ; a, b, z : avancement des trois courbes ; y0, y1 : haut et bas du cadre. */
 function courbes(g, { bas = .9, a = 0, b = 0, z = 0, y0 = 292, y1 = 446, o = 1, etape2 = 0, reperes = 1, large = 0 }) {
   if (o <= .003) return; const X = (i) => 104 + i * 44.2 + (i > 9 ? 12 : 0), Y = (v) => y1 - (v - bas) / (1 - bas) * (y1 - y0), fond = X(9) + 28, droite = mele(fond, 890, etape2), k = g.c;
@@ -104,10 +106,10 @@ export const transfert = {
     }
     if (k === 3) {
       const d = lisse(0, .12, p), b = entre(p, .40, .82), m = lisse(.12, .2, p) * (1 - lisse(.82, .9, p)); definitions(g, 1 - lisse(0, .09, p), 40 * d); bandeau({ gel: 1 - entre(p, .04, .26), gele: 1 - lisse(.02, .1, p), regle: lisse(.12, .24, p), appris: .999, bouge: m });
-      titreCourbe(g, 'Macro-F1 sur les photos de validation', 262, 1); courbes(g, { a: 1, b, etape2: lisse(.1, .3, p) }); const o = lisse(.2, .32, p); g.texte('étape 1 : gelé', 508, 424, { t: 23, c: C.sauge, a: 'droite', o }); g.texte('étape 2 : réglage fin', 888, 262, { t: 23, c: C.sauge, a: 'droite', o }); return;
+      titreCourbe(g, 'Macro-F1 sur les photos de validation', 262, 1); courbes(g, { a: 1, b, etape2: lisse(.1, .3, p) }); const o = lisse(.2, .32, p); g.texte(REPERES.gele, 508, 424, { t: 23, c: C.sauge, a: 'droite', o }); g.texte(REPERES.fin, 888, 262, { t: 23, c: C.sauge, a: 'droite', o }); return;
     }
     const s = 1 - lisse(0, .08, p), e = doux(entre(p, .07, .34)), z = entre(p, .44, .80); if (s > 0) bandeau({ gel: 0, gele: 0, regle: 1, appris: .999 }, s);
-    titreCourbe(g, 'Macro-F1 sur les photos de validation', mele(262, 38, e), 1); const r = 1 - lisse(0, .1, p); g.texte('étape 1 : gelé', 508, 424, { t: 23, c: C.sauge, a: 'droite', o: r }); g.texte('étape 2 : réglage fin', 888, 262, { t: 23, c: C.sauge, a: 'droite', o: r });
+    titreCourbe(g, 'Macro-F1 sur les photos de validation', mele(262, 38, e), 1); const r = 1 - lisse(0, .1, p); g.texte(REPERES.gele, 508, 424, { t: 23, c: C.sauge, a: 'droite', o: r }); g.texte(REPERES.fin, 888, 262, { t: 23, c: C.sauge, a: 'droite', o: r });
     courbes(g, { a: 1, b: 1, z, etape2: 1, bas: mele(.9, 0, e), y0: mele(292, 76, e), y1: mele(446, 452, e), reperes: r, large: lisse(.2, .4, p) });
     const o1 = lisse(.34, .44, p), o2 = lisse(.62, .76, p); g.texte('Avec transfert', 560, 38, { t: 26, gras: true, c: C.limbe, o: o1 }); g.avec({ o: o2, y: (1 - o2) * 16 }, () => { g.carte(560, 226, 330, 190); g.texte('Depuis zéro', 584, 268, { t: 26, gras: true, c: C.brique }); g.texte('notre petit réseau', 584, 300, { t: 23, c: C.sauge }); g.trait(584, 318, 866, 318); [['au mieux', iZ, 352], ['à la fin', Z.length - 1, 390]].forEach(([m, i, y]) => { g.texte(m, 584, y, { t: 25 }); g.texte(fr(Z[i], 3), 866, y, { t: 28, gras: true, a: 'droite', c: C.brique }); }); });
   },

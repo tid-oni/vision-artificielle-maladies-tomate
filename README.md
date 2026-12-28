@@ -9,7 +9,7 @@ On prend une photo d'une feuille de tomate. Le programme propose un état parmi 
 | --- | --- |
 | **1. Le projet de vision** | [`1_Projet_vision`](1_Projet_vision) : le code source et les mesures |
 | **2. Le rapport** | [`Rapport_Vision_artificielle.pdf`](2_Rapport/Rapport_Vision_artificielle.pdf) |
-| **3. La présentation** | [Ouvrir la présentation animée](https://tid-oni.github.io/vision-artificielle-maladies-tomate/3_Presentation/Presentation_Vision_artificielle.html) |
+| **3. La présentation** | [Version de 10 minutes](https://tid-oni.github.io/vision-artificielle-maladies-tomate/3_Presentation/Presentation_Vision_artificielle_10min.html), ou [version complète](https://tid-oni.github.io/vision-artificielle-maladies-tomate/3_Presentation/Presentation_Vision_artificielle.html) |
 
 ---
 
@@ -69,11 +69,16 @@ Le rapport complet : [`Rapport_Vision_artificielle.pdf`](2_Rapport/Rapport_Visio
 
 ## 3. La présentation
 
-**[Ouvrir la présentation animée](https://tid-oni.github.io/vision-artificielle-maladies-tomate/3_Presentation/Presentation_Vision_artificielle.html)** avec Chrome ou Edge, sur un ordinateur.
+| Version | Contenu | Ouvrir |
+| --- | --- | --- |
+| **10 minutes** | L'essentiel en 14 diapositives : la démarche, les approches, puis les résultats | **[Ouvrir](https://tid-oni.github.io/vision-artificielle-maladies-tomate/3_Presentation/Presentation_Vision_artificielle_10min.html)** |
+| **Complète** | 34 diapositives : chaque outil et chaque méthode en détail | **[Ouvrir](https://tid-oni.github.io/vision-artificielle-maladies-tomate/3_Presentation/Presentation_Vision_artificielle.html)** |
+
+À ouvrir avec Chrome ou Edge, sur un ordinateur. Les animations se lancent avec la touche `→`.
 
 Touches : `→` suite, `←` retour, `F` plein écran, `N` notes orales, `S` sommaire.
 
-Pour l'utiliser sans Internet : ouvrir [`Presentation_Vision_artificielle.html`](3_Presentation/Presentation_Vision_artificielle.html), puis cliquer sur « Download raw file ». Tout tient dans ce seul fichier.
+Pour l'utiliser sans Internet, télécharger le fichier avec le bouton « Download raw file » : [version de 10 minutes](3_Presentation/Presentation_Vision_artificielle_10min.html) ou [version complète](3_Presentation/Presentation_Vision_artificielle.html). Tout tient dans un seul fichier.
 
 ---
 
