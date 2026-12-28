@@ -72,7 +72,7 @@ Le rapport complet : [`Rapport_Vision_artificielle.pdf`](2_Rapport/Rapport_Visio
 | Version | Contenu | Ouvrir |
 | --- | --- | --- |
 | **10 minutes** | L'essentiel en 14 diapositives : la démarche, les approches, puis les résultats | **[Ouvrir](https://tid-oni.github.io/vision-artificielle-maladies-tomate/3_Presentation/Presentation_Vision_artificielle_10min.html)** |
-| **Complète** | 34 diapositives : chaque outil et chaque méthode en détail | **[Ouvrir](https://tid-oni.github.io/vision-artificielle-maladies-tomate/3_Presentation/Presentation_Vision_artificielle.html)** |
+| **Complète** | 30 diapositives : chaque outil et chaque méthode en détail | **[Ouvrir](https://tid-oni.github.io/vision-artificielle-maladies-tomate/3_Presentation/Presentation_Vision_artificielle.html)** |
 
 À ouvrir avec Chrome ou Edge, sur un ordinateur. Les animations se lancent avec la touche `→`.
 
