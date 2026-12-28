@@ -9,7 +9,7 @@ On prend une photo d'une feuille de tomate. Le programme propose un état parmi 
 | --- | --- |
 | **1. Le projet de vision** | [`1_Projet_vision`](1_Projet_vision) : le code source et les mesures |
 | **2. Le rapport** | [`Rapport_Vision_artificielle.pdf`](2_Rapport/Rapport_Vision_artificielle.pdf) |
-| **3. La présentation** | [`Presentation_Vision_artificielle.html`](3_Presentation/Presentation_Vision_artificielle.html) |
+| **3. La présentation** | [Ouvrir la présentation animée](https://tid-oni.github.io/vision-artificielle-maladies-tomate/3_Presentation/Presentation_Vision_artificielle.html) |
 
 ---
 
@@ -69,11 +69,11 @@ Le rapport complet : [`Rapport_Vision_artificielle.pdf`](2_Rapport/Rapport_Visio
 
 ## 3. La présentation
 
-La présentation animée tient dans un seul fichier et marche sans Internet.
+**[Ouvrir la présentation animée](https://tid-oni.github.io/vision-artificielle-maladies-tomate/3_Presentation/Presentation_Vision_artificielle.html)** avec Chrome ou Edge, sur un ordinateur.
 
-1. Ouvrir [`Presentation_Vision_artificielle.html`](3_Presentation/Presentation_Vision_artificielle.html), puis cliquer sur « Download raw file ».
-2. Ouvrir le fichier téléchargé avec Chrome ou Edge.
-3. Touches : `→` suite, `←` retour, `F` plein écran, `N` notes orales, `S` sommaire.
+Touches : `→` suite, `←` retour, `F` plein écran, `N` notes orales, `S` sommaire.
+
+Pour l'utiliser sans Internet : ouvrir [`Presentation_Vision_artificielle.html`](3_Presentation/Presentation_Vision_artificielle.html), puis cliquer sur « Download raw file ». Tout tient dans ce seul fichier.
 
 ---
 
