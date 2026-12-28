@@ -32,7 +32,7 @@ function plante(g, { y, e, seve, pousse, f = 1, petit = 0 }) {
 function carte(g, i, y, o, ici, s = 1) {
   if (s <= 0) return; const x = X(i), q = doux(o), n = lisse(0, .22, o), h = mele(92, 176, q), { nom, faits } = ETAPES[i], k = g.c; g.avec({ o: s }, () => {
     g.carte(x - 85.5, y, 171, h, { r: 26, fond: o > 0 ? '#ffffff' : 'rgba(255,255,255,.72)' }); if (ici > 0) { k.save(); k.globalAlpha *= ici; k.strokeStyle = C.fleur; k.lineWidth = 4; k.beginPath(); k.roundRect(x - 83.5, y + 2, 167, h - 4, 23); k.stroke(); k.restore(); }
-    k.save(); k.fillStyle = teinte(C.pale, C.limbe, n); k.beginPath(); k.arc(x, y + 30, 18, 0, 7); k.fill(); k.restore(); milieu(g, i + 1, x, y + 38.5, { t: 24, gras: true, c: teinte(C.limbe, '#ffffff', n) }); milieu(g, nom, x, y + 77, { t: 24, gras: true, c: C.encre });
+    k.save(); k.fillStyle = teinte(C.pale, C.limbe, n); k.beginPath(); k.arc(x, y + 30, 18, 0, 7); k.fill(); k.restore(); milieu(g, i + 1, x, y + 38.5, { t: 24, gras: true, c: teinte(C.limbe, '#ffffff', n) }); milieu(g, nom, x, y + 77, { t: 22.5, gras: true, c: C.encre });
     faits.forEach((m, j) => milieu(g, m, x, y + 107 + j * 27, { o: entre(o, .45 + j * .16, .68 + j * .16) }));
   });
 }
@@ -57,7 +57,7 @@ const STATIONS = [
 ];
 function appareil(g, y) {                                  // le téléphone, couché
   const k = g.c; k.save(); k.fillStyle = 'rgba(255,255,255,.62)'; k.shadowColor = 'rgba(16,38,26,.13)'; k.shadowBlur = 24 * g.e; k.shadowOffsetY = 9 * g.e; k.beginPath(); k.roundRect(6, y, 888, 266, 46); k.fill(); k.shadowColor = 'transparent'; k.lineWidth = 4; k.strokeStyle = C.encre; k.stroke();
-  k.fillStyle = C.encre; for (const [x, l] of [[640, 84], [742, 44]]) { k.beginPath(); k.roundRect(x, y - 6, l, 7, 3); k.fill(); } k.restore();
+  k.restore();
 }
 function auTelephone(g, p) {
   const e = doux(entre(p, .01, .2)); plante(g, { y: mele(HAUT.y, 44, e), e: 1, seve: 1100, pousse: () => 1, f: mele(1, .60, e), petit: e });
@@ -77,10 +77,10 @@ export const demarche = {
   images: ['stade_bouton', 'stade_fleur', 'stade_vert', 'stade_mure', 'dessus_saine', 'photo_alternariose', 'deg_reference', 'carte_14_0', 'carte_14_1', 'carte_14_2'],
   etapes: [
     { t: 0, phrase: 'Cinq étapes, comme une tomate : du bouton au fruit mûr.' },
-    { t: 4.4, pause: .4, phrase: 'Données : des photos propres. Celles d’une même feuille restent ensemble.' },
-    { t: 4.4, pause: .4, phrase: 'Entraînement : cinq réseaux apprennent, cinq fois chacun.' },
-    { t: 4.4, pause: .4, phrase: 'Choix : nous comparons sur la validation, jamais sur le test.' },
-    { t: 4.4, pause: .4, phrase: 'Réglages : la confiance, le seuil et un fichier plus petit.' },
+    { t: 4.4, pause: .4, phrase: 'Données : des photos propres.\nCelles d’une même feuille restent ensemble.' },
+    { t: 4.4, pause: .4, phrase: 'Entraînement : cinq réseaux de neurones apprennent avec des exemples, cinq fois chacun.' },
+    { t: 4.4, pause: .4, phrase: 'Choix : sur des photos mises de côté, la validation.\nJamais sur le test.' },
+    { t: 4.4, pause: .4, phrase: 'Réglages : savoir douter, et alléger le fichier.' },
     { t: 4.4, pause: .6, phrase: 'Test final : une seule fois, quand plus rien ne change.' },
     { t: 8, phrase: 'Dans le téléphone, le chemin est court : une photo entre, une réponse sort.' },
   ],

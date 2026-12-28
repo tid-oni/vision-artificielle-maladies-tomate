@@ -7,3 +7,4 @@
 .fil i:nth-child(4) { background-image: url(img:stade_mure), url(img:stade_vert); background-blend-mode: lighten; } .fil i:nth-child(5) { background-image: url(img:stade_mure); }
 .fil i.fait { opacity: 1; filter: none; } .fil i.ici { opacity: 1; filter: drop-shadow(0 0 1.1rem rgba(240, 255, 226, .55)); scale: 1.46; }
 .fil b { margin-left: 1.3rem; color: var(--clair); white-space: nowrap; }
+.atelier-phrase { white-space: pre-line; }   /* un retour à la ligne choisi, entre deux phrases */
